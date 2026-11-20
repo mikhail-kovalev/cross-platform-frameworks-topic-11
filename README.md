@@ -2,8 +2,14 @@
 
 Тема №28 — «Электронные устройства».
 
-Текущая версия — практическая работа №6 «Навигация и маршрутизация. Адаптивный дизайн».
-Каталог из ПР4 и формы из ПР5 развиваются в том же проекте.
+Текущая версия — практическая работа №7 «Архитектура приложения с BLoC».
+
+## ПР7
+
+- Маршрут каталога создаёт `CatalogBloc` через `BlocProvider` и отправляет событие `LoadCatalog`.
+- Блок загружает локальный `List<DeviceItem>` из `lib/mock/catalog_devices.dart`.
+- `BlocBuilder` отображает начальное состояние, индикатор загрузки, каталог или ошибку с кнопкой повтора.
+- Модель, демонстрационный список, состояния каталога и экран размещены в отдельных файлах. Каталог работает без внешнего слоя данных.
 
 ## ПР6
 
@@ -44,6 +50,10 @@
 lib/
   main.dart
   routes.dart
+  bloc/catalog/catalog_bloc.dart
+  bloc/catalog/catalog_event.dart
+  bloc/catalog/catalog_state.dart
+  mock/catalog_devices.dart
   models/device_item.dart
   models/local_account.dart
   pages/loading_page.dart

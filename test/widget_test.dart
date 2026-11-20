@@ -1,5 +1,5 @@
+import 'package:cross_platform_frameworks/bloc/catalog/catalog_bloc.dart';
 import 'package:cross_platform_frameworks/main.dart';
-import 'package:cross_platform_frameworks/models/device_item.dart';
 import 'package:cross_platform_frameworks/models/local_account.dart';
 import 'package:cross_platform_frameworks/pages/home_page.dart';
 import 'package:cross_platform_frameworks/pages/loading_page.dart';
@@ -7,7 +7,13 @@ import 'package:cross_platform_frameworks/pages/login_page.dart';
 import 'package:cross_platform_frameworks/routes.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+Widget catalogPage() => BlocProvider(
+  create: (_) => CatalogBloc()..add(const LoadCatalog()),
+  child: const HomePage(),
+);
 
 void setScreen(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 1100);
@@ -78,7 +84,7 @@ void main() {
           .scrollDirection,
       Axis.horizontal,
     );
-    expect(DeviceItem.devices.length, 5);
+    expect(find.byType(ListTile), findsNWidgets(5));
   });
 
   testWidgets('карточка передаёт выбранное устройство на экран деталей', (
@@ -139,7 +145,7 @@ void main() {
   for (final width in [600.0, 601.0, 1200.0]) {
     testWidgets('адаптивная компоновка при ширине $width', (tester) async {
       setScreen(tester, width);
-      await tester.pumpWidget(const MaterialApp(home: HomePage()));
+      await tester.pumpWidget(MaterialApp(home: catalogPage()));
       await tester.pumpAndSettle();
       if (width > 600) {
         final grid = tester.widget<GridView>(
@@ -168,7 +174,7 @@ void main() {
     for (final platform in [TargetPlatform.android, TargetPlatform.windows]) {
       debugDefaultTargetPlatformOverride = platform;
       await tester.pumpWidget(
-        MaterialApp(key: ValueKey(platform), home: const HomePage()),
+        MaterialApp(key: ValueKey(platform), home: catalogPage()),
       );
       await tester.pumpAndSettle();
       final grid = tester.widget<GridView>(
@@ -181,5 +187,40 @@ void main() {
       );
     }
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('каталог показывает загрузку, ошибку и результат повтора', (
+    tester,
+  ) async {
+    setScreen(tester, 430);
+    var attempts = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BlocProvider(
+          create: (_) => CatalogBloc(
+            loadDevices: () async {
+              await Future<void>.delayed(const Duration(milliseconds: 500));
+              if (attempts++ == 0) throw Exception('Ошибка тестовой загрузки');
+              return [];
+            },
+          ),
+          child: const HomePage(),
+        ),
+      ),
+    );
+    expect(find.text('Каталог ещё не загружен'), findsOneWidget);
+    final bloc = tester
+        .element(find.byType(BlocBuilder<CatalogBloc, CatalogState>))
+        .read<CatalogBloc>();
+    bloc.add(const LoadCatalog());
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Не удалось загрузить каталог'), findsOneWidget);
+    await tester.tap(find.text('Повторить'));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('В каталоге пока нет устройств'), findsOneWidget);
   });
 }

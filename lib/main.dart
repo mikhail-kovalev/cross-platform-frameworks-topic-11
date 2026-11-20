@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'bloc/catalog/catalog_bloc.dart';
 import 'models/device_item.dart';
 import 'models/local_account.dart';
 import 'pages/detail_page.dart';
@@ -57,7 +59,10 @@ class _ElectronicDevicesAppState extends State<ElectronicDevicesApp> {
         Routes.loading: (_) => const LoadingPage(),
         Routes.login: (_) => LoginPage(account: _account),
         Routes.register: (_) => RegisterPage(account: _account),
-        Routes.home: (_) => const HomePage(),
+        Routes.home: (_) => BlocProvider(
+          create: (_) => CatalogBloc()..add(const LoadCatalog()),
+          child: const HomePage(),
+        ),
         Routes.profile: (_) => ProfilePage(account: _account),
       },
       onGenerateRoute: (settings) {

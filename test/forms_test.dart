@@ -2,7 +2,6 @@ import 'package:cross_platform_frameworks/main.dart';
 import 'package:cross_platform_frameworks/models/local_account.dart';
 import 'package:cross_platform_frameworks/pages/login_page.dart';
 import 'package:cross_platform_frameworks/pages/home_page.dart';
-import 'package:cross_platform_frameworks/routes.dart';
 import 'package:cross_platform_frameworks/widgets/text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -152,12 +151,9 @@ void main() {
   testWidgets('вход проверяет зарегистрированные данные', (tester) async {
     final account = LocalAccount()
       ..register('Михаил', 'student@example.ru', 'Device1+');
-    await tester.pumpWidget(
-      MaterialApp(
-        home: LoginPage(account: account),
-        routes: {Routes.home: (_) => const HomePage()},
-      ),
-    );
+    await tester.pumpWidget(ElectronicDevicesApp(account: account));
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'student@example.ru');
     await tester.enterText(fields.at(1), 'Wrong1+');
