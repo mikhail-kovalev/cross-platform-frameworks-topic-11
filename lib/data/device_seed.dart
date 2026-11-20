@@ -1,7 +1,7 @@
-import '../models/device_item.dart';
+part of 'device_database.dart';
 
-const List<DeviceItem> catalogDevices = [
-  DeviceItem(
+final _initialDevices = [
+  DevicesCompanion.insert(
     name: 'Смартфон',
     category: 'Мобильная электроника',
     description: 'Средство связи, навигации и работы с приложениями.',
@@ -14,7 +14,7 @@ const List<DeviceItem> catalogDevices = [
       'GPS-навигация',
     ],
   ),
-  DeviceItem(
+  DevicesCompanion.insert(
     name: 'Ноутбук',
     category: 'Компьютерная техника',
     description: 'Переносной компьютер для работы, учёбы и творчества.',
@@ -27,7 +27,7 @@ const List<DeviceItem> catalogDevices = [
       'Запуск настольных приложений',
     ],
   ),
-  DeviceItem(
+  DevicesCompanion.insert(
     name: 'Цифровая камера',
     category: 'Фото- и видеотехника',
     description: 'Устройство для создания фотографий и видеозаписей.',
@@ -40,7 +40,7 @@ const List<DeviceItem> catalogDevices = [
       'Запись видео',
     ],
   ),
-  DeviceItem(
+  DevicesCompanion.insert(
     name: 'Беспроводные наушники',
     category: 'Аудиотехника',
     description: 'Устройство для прослушивания звука без проводов.',
@@ -53,7 +53,7 @@ const List<DeviceItem> catalogDevices = [
       'Управление воспроизведением',
     ],
   ),
-  DeviceItem(
+  DevicesCompanion.insert(
     name: 'Умные часы',
     category: 'Носимая электроника',
     description: 'Устройство для уведомлений и контроля активности.',

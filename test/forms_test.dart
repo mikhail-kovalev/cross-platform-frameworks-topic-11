@@ -6,7 +6,11 @@ import 'package:cross_platform_frameworks/widgets/text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_test_support.dart';
+
 void main() {
+  configureCatalogForWidgetTests();
+
   group('валидация полей', () {
     test('пустые значения отклоняются', () {
       for (final type in InputFieldType.values) {

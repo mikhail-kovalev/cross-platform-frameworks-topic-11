@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'bloc/catalog/catalog_bloc.dart';
+import 'di/di.dart';
 import 'models/device_item.dart';
 import 'models/local_account.dart';
 import 'pages/detail_page.dart';
@@ -12,7 +13,11 @@ import 'pages/profile_page.dart';
 import 'pages/register_page.dart';
 import 'routes.dart';
 
-void main() => runApp(const ElectronicDevicesApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  setupDI();
+  runApp(const ElectronicDevicesApp());
+}
 
 class ElectronicDevicesApp extends StatefulWidget {
   const ElectronicDevicesApp({super.key, this.account});
@@ -60,7 +65,7 @@ class _ElectronicDevicesAppState extends State<ElectronicDevicesApp> {
         Routes.login: (_) => LoginPage(account: _account),
         Routes.register: (_) => RegisterPage(account: _account),
         Routes.home: (_) => BlocProvider(
-          create: (_) => CatalogBloc()..add(const LoadCatalog()),
+          create: (_) => getIt<CatalogBloc>()..add(const LoadCatalog()),
           child: const HomePage(),
         ),
         Routes.profile: (_) => ProfilePage(account: _account),

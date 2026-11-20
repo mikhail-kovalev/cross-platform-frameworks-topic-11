@@ -1,4 +1,5 @@
 import 'package:cross_platform_frameworks/bloc/catalog/catalog_bloc.dart';
+import 'package:cross_platform_frameworks/di/di.dart';
 import 'package:cross_platform_frameworks/main.dart';
 import 'package:cross_platform_frameworks/models/local_account.dart';
 import 'package:cross_platform_frameworks/pages/home_page.dart';
@@ -10,8 +11,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_test_support.dart';
+
 Widget catalogPage() => BlocProvider(
-  create: (_) => CatalogBloc()..add(const LoadCatalog()),
+  create: (_) => getIt<CatalogBloc>()..add(const LoadCatalog()),
   child: const HomePage(),
 );
 
@@ -38,6 +41,8 @@ Future<void> signIn(WidgetTester tester) async {
 }
 
 void main() {
+  configureCatalogForWidgetTests();
+
   testWidgets('заставка заменяется входом ровно через четыре секунды', (
     tester,
   ) async {
@@ -198,11 +203,11 @@ void main() {
       MaterialApp(
         home: BlocProvider(
           create: (_) => CatalogBloc(
-            loadDevices: () async {
+            TestCatalogRepository(() async {
               await Future<void>.delayed(const Duration(milliseconds: 500));
               if (attempts++ == 0) throw Exception('Ошибка тестовой загрузки');
               return [];
-            },
+            }),
           ),
           child: const HomePage(),
         ),

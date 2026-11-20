@@ -2,14 +2,24 @@
 
 Тема №28 — «Электронные устройства».
 
-Текущая версия — практическая работа №7 «Архитектура приложения с BLoC».
+Текущая версия — практическая работа №8 «Слой данных с Drift, Repository и DI».
+
+## ПР8
+
+- Каталог читает пять устройств из таблицы `devices` локальной SQLite через Drift.
+- При первом открытии базы с версией схемы `1` создаётся таблица и добавляются начальные записи. Повторное открытие использует сохранённые записи.
+- `DriftCatalogRepository.fetchDevices()` выбирает строки по порядку `id` и преобразует их в `DeviceItem`. В записи хранится путь к локальному изображению.
+- `GetIt` использует сгенерированные регистрации `Injectable`. База и репозиторий создаются один раз при первом обращении, для каждой новой страницы каталога создаётся отдельный `CatalogBloc`.
+- В браузере SQLite работает через WebAssembly. Файлы `web/sqlite3.wasm` и `web/drift_worker.js` взяты из [официального релиза Drift 2.35.4](https://github.com/simolus3/drift/releases/tag/drift-2.35.4).
+
+После изменения таблиц или DI-аннотаций выполните `dart run build_runner build`.
 
 ## ПР7
 
 - Маршрут каталога создаёт `CatalogBloc` через `BlocProvider` и отправляет событие `LoadCatalog`.
-- Блок загружает локальный `List<DeviceItem>` из `lib/mock/catalog_devices.dart`.
+- В ПР7 блок загружал локальный `List<DeviceItem>`. В ПР8 источником стала SQLite.
 - `BlocBuilder` отображает начальное состояние, индикатор загрузки, каталог или ошибку с кнопкой повтора.
-- Модель, демонстрационный список, состояния каталога и экран размещены в отдельных файлах. Каталог работает без внешнего слоя данных.
+- Модель, состояния каталога и экран размещены в отдельных файлах.
 
 ## ПР6
 
@@ -53,8 +63,12 @@ lib/
   bloc/catalog/catalog_bloc.dart
   bloc/catalog/catalog_event.dart
   bloc/catalog/catalog_state.dart
-  mock/catalog_devices.dart
+  data/device_database.dart
+  data/device_seed.dart
+  data/drift_catalog_repository.dart
+  di/di.dart
   models/device_item.dart
+  models/catalog_repository.dart
   models/local_account.dart
   pages/loading_page.dart
   pages/home_page.dart

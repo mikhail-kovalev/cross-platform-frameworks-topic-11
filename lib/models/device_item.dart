@@ -2,6 +2,7 @@ enum DeviceKind { smartphone, laptop, camera, headphones, watch }
 
 class DeviceItem {
   const DeviceItem({
+    required this.id,
     required this.name,
     required this.category,
     required this.description,
@@ -10,6 +11,7 @@ class DeviceItem {
     required this.features,
   });
 
+  final int id;
   final String name;
   final String category;
   final String description;
