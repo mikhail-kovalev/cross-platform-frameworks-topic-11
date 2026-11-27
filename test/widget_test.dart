@@ -2,10 +2,12 @@ import 'package:cross_platform_frameworks/bloc/catalog/catalog_bloc.dart';
 import 'package:cross_platform_frameworks/di/di.dart';
 import 'package:cross_platform_frameworks/main.dart';
 import 'package:cross_platform_frameworks/models/local_account.dart';
+import 'package:cross_platform_frameworks/pages/detail_page.dart';
 import 'package:cross_platform_frameworks/pages/home_page.dart';
 import 'package:cross_platform_frameworks/pages/loading_page.dart';
 import 'package:cross_platform_frameworks/pages/login_page.dart';
 import 'package:cross_platform_frameworks/routes.dart';
+import 'package:cross_platform_frameworks/theme/theme_cubit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,10 +15,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'catalog_test_support.dart';
 
-Widget catalogPage() => BlocProvider(
-  create: (_) => getIt<CatalogBloc>()..add(const LoadCatalog()),
-  child: const HomePage(),
-);
+Widget catalogPage({CatalogBloc Function(BuildContext)? create}) =>
+    BlocProvider(
+      create: (_) => getIt<ThemeCubit>(),
+      child: BlocProvider(
+        create: create ?? (_) => getIt<CatalogBloc>()..add(const LoadCatalog()),
+        child: const HomePage(),
+      ),
+    );
 
 void setScreen(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 1100);
@@ -105,6 +111,30 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  testWidgets('тема меняется без сброса текущего маршрута', (tester) async {
+    setScreen(tester, 430);
+    await signIn(tester);
+    final home = find.byType(HomePage);
+    final detail = find.byType(DetailPage);
+    expect(Theme.of(tester.element(home)).brightness, Brightness.light);
+
+    await tester.tap(find.byTooltip('Включить тёмную тему'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
+
+    await tester.tap(find.byKey(const ValueKey('device-card-0')));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(detail)).brightness, Brightness.dark);
+
+    await tester.tap(find.byTooltip('Включить светлую тему'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(detail)).brightness, Brightness.light);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(home)).brightness, Brightness.light);
   });
 
   testWidgets(
@@ -201,7 +231,7 @@ void main() {
     var attempts = 0;
     await tester.pumpWidget(
       MaterialApp(
-        home: BlocProvider(
+        home: catalogPage(
           create: (_) => CatalogBloc(
             TestCatalogRepository(() async {
               await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -209,7 +239,6 @@ void main() {
               return [];
             }),
           ),
-          child: const HomePage(),
         ),
       ),
     );

@@ -56,10 +56,11 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
       ),
       body: SafeArea(
         child: Center(
@@ -97,7 +98,6 @@ class _LoginPageState extends State<LoginPage> {
                           onPressed: () => showDialog<void>(
                             context: context,
                             builder: (context) => AlertDialog(
-                              backgroundColor: Colors.white,
                               title: const Text('Локальный аккаунт'),
                               content: const Text(
                                 'Учётные данные хранятся только до закрытия приложения. Можно создать новый аккаунт на экране регистрации.',
@@ -114,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      FilledButton(
+                      ElevatedButton(
                         onPressed: _submit,
                         child: const Text('Войти'),
                       ),

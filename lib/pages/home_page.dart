@@ -6,6 +6,7 @@ import '../bloc/catalog/catalog_bloc.dart';
 import '../models/device_item.dart';
 import '../routes.dart';
 import '../widgets/app_navigation_bar.dart';
+import '../widgets/theme_toggle_button.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -18,9 +19,8 @@ class HomePage extends StatelessWidget {
           'ЭЛЕКТРОННЫЕ УСТРОЙСТВА',
           style: TextStyle(fontFamily: 'DeviceDisplay', fontSize: 18),
         ),
-        backgroundColor: Colors.blue.shade700,
-        foregroundColor: Colors.white,
         centerTitle: true,
+        actions: const [ThemeToggleButton()],
       ),
       body: BlocBuilder<CatalogBloc, CatalogState>(
         builder: (context, state) => switch (state) {
@@ -41,7 +41,7 @@ class HomePage extends StatelessWidget {
                 children: [
                   Text(message),
                   const SizedBox(height: 12),
-                  FilledButton(
+                  ElevatedButton(
                     onPressed: () =>
                         context.read<CatalogBloc>().add(const LoadCatalog()),
                     child: const Text('Повторить'),
@@ -80,11 +80,9 @@ class _CatalogContent extends StatelessWidget {
       DeviceKind.watch => Icons.watch_outlined,
     };
     return Card(
-      color: Colors.white,
-      surfaceTintColor: Colors.transparent,
       child: ListTile(
         key: ValueKey('device-card-$index'),
-        leading: Icon(icon, color: Colors.blue.shade700),
+        leading: Icon(icon),
         title: Text(device.name),
         subtitle: Text('${device.category}. ${device.description}'),
         trailing: const Icon(Icons.arrow_forward_ios, size: 18),
@@ -188,7 +186,9 @@ class _CatalogContent extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.black54),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outline,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Row(

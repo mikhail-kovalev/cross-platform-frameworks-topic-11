@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/device_item.dart';
 import '../widgets/app_navigation_bar.dart';
+import '../widgets/theme_toggle_button.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key, required this.device});
@@ -13,8 +14,7 @@ class DetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(device.name),
-        backgroundColor: Colors.blue.shade700,
-        foregroundColor: Colors.white,
+        actions: const [ThemeToggleButton()],
       ),
       body: Center(
         child: ConstrainedBox(

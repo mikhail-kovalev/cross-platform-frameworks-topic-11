@@ -35,10 +35,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
       ),
       body: SafeArea(
         child: Center(
@@ -85,7 +86,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         onSubmitted: _submit,
                       ),
                       const SizedBox(height: 26),
-                      FilledButton(
+                      ElevatedButton(
                         onPressed: _submit,
                         child: const Text('Зарегистрироваться'),
                       ),

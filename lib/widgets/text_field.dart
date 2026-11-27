@@ -85,7 +85,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       },
       decoration: InputDecoration(
         labelText: widget.labelText,
-        prefixIcon: Icon(icon, color: Colors.black),
+        prefixIcon: Icon(icon),
         suffixIcon: isPassword
             ? ExcludeFocus(
                 child: IconButton(

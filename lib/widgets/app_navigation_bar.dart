@@ -15,9 +15,6 @@ class AppNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.transparent,
-      indicatorColor: Colors.transparent,
       selectedIndex: selectedIndex,
       onDestinationSelected: (index) {
         if (fromDetail && index == 0) {
@@ -33,12 +30,12 @@ class AppNavigationBar extends StatelessWidget {
       destinations: const [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),
-          selectedIcon: Icon(Icons.home, color: Colors.blue),
+          selectedIcon: Icon(Icons.home),
           label: 'Главная',
         ),
         NavigationDestination(
           icon: Icon(Icons.person_outline),
-          selectedIcon: Icon(Icons.person, color: Colors.blue),
+          selectedIcon: Icon(Icons.person),
           label: 'Профиль',
         ),
       ],

@@ -44,12 +44,13 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Профиль'),
         centerTitle: true,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
       ),
       body: SafeArea(
         child: Center(
@@ -101,7 +102,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onSubmitted: _save,
                       ),
                       const SizedBox(height: 26),
-                      FilledButton(
+                      ElevatedButton(
                         onPressed: _save,
                         child: const Text('Сохранить'),
                       ),

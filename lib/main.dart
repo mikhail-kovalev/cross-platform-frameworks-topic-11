@@ -12,6 +12,8 @@ import 'pages/login_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/register_page.dart';
 import 'routes.dart';
+import 'theme/app_theme.dart';
+import 'theme/theme_cubit.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,26 +41,19 @@ class _ElectronicDevicesAppState extends State<ElectronicDevicesApp> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<ThemeCubit>(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(builder: _buildApp),
+    );
+  }
+
+  Widget _buildApp(BuildContext context, ThemeMode themeMode) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Электронные устройства',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        scaffoldBackgroundColor: Colors.white,
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        ),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(foregroundColor: Colors.black),
-        ),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
       initialRoute: Routes.loading,
       routes: {
         Routes.loading: (_) => const LoadingPage(),

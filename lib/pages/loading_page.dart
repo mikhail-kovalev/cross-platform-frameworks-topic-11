@@ -38,7 +38,7 @@ class _LoadingPageState extends State<LoadingPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.devices, size: 90, color: Colors.blue),
+                Icon(Icons.devices, size: 90),
                 SizedBox(height: 32),
                 Text(
                   'ЭЛЕКТРОННЫЕ УСТРОЙСТВА',

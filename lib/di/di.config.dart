@@ -17,6 +17,7 @@ import 'package:cross_platform_frameworks/data/drift_catalog_repository.dart'
     as _i640;
 import 'package:cross_platform_frameworks/models/catalog_repository.dart'
     as _i1058;
+import 'package:cross_platform_frameworks/theme/theme_cubit.dart' as _i662;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -27,6 +28,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    gh.factory<_i662.ThemeCubit>(() => _i662.ThemeCubit());
     gh.lazySingleton<_i319.AppDatabase>(() => _i319.AppDatabase());
     gh.lazySingleton<_i1058.CatalogRepository>(
       () => _i640.DriftCatalogRepository(gh<_i319.AppDatabase>()),

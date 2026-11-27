@@ -2,7 +2,13 @@
 
 Тема №28 — «Электронные устройства».
 
-Текущая версия — практическая работа №8 «Слой данных с Drift, Repository и DI».
+Текущая версия — практическая работа №9 «Светлая и тёмная темы».
+
+## ПР9
+
+- Светлая тема включена при старте. Кнопка в шапке каталога или карточки устройства переключает тему всего приложения.
+- `ThemeCubit` зарегистрирован через Injectable. Один экземпляр на уровне приложения хранит выбранный режим до закрытия приложения.
+- `MaterialApp` выбирает светлую или тёмную палитру из `AppTheme`. При переходе на другой экран выбранный режим сохраняется.
 
 ## ПР8
 
@@ -76,8 +82,11 @@ lib/
   pages/login_page.dart
   pages/register_page.dart
   pages/profile_page.dart
+  theme/app_theme.dart
+  theme/theme_cubit.dart
   widgets/text_field.dart
   widgets/app_navigation_bar.dart
+  widgets/theme_toggle_button.dart
 ```
 
 ## Данные студента
